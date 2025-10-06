@@ -3,12 +3,13 @@
 import React, { useState, useEffect } from 'react';
 import CoverflowCarousel from './CoverflowCarousel';
 import ProjectInfo from './ProjectInfo';
+import type { SanityImageSource } from '@sanity/image-url/lib/types/types';
 
 interface Project {
   _id: string;
   title: string;
   description: string;
-  coverImage: any;
+  coverImage: SanityImageSource;
 }
 
 const Hero = () => {

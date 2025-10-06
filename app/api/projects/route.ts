@@ -15,7 +15,8 @@ export async function GET() {
     const query = '*[_type == "project"]{_id, title, description, coverImage}';
     const projects = await client.fetch(query);
     return NextResponse.json({ projects });
-  } catch (error) {
+  } catch (error) { // Change this...
+    console.error('Failed to fetch projects:', error);
     return NextResponse.json({ error: 'Failed to fetch projects' }, { status: 500 });
   }
 }
