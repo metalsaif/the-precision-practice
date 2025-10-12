@@ -9,15 +9,10 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { PortableText } from '@portabletext/react';
 import type { SanityImageSource } from '@sanity/image-url/lib/types/types';
+import type { PortableTextBlock } from '@portabletext/types'; 
+import { Project } from '@/lib/types';
 
-interface Project {
-  title: string;
-  projectTimeline: string;
-  categories: string;
-  coverImage: SanityImageSource;
-  mainContent: any[];
-  gallery: SanityImageSource[];
-}
+
 
 export default function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);

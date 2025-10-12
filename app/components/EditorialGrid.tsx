@@ -4,11 +4,12 @@ import Image from 'next/image';
 import { PortableText } from '@portabletext/react';
 import { urlFor } from '@/lib/image';
 import type { SanityImageSource } from '@sanity/image-url/lib/types/types';
+import type { PortableTextBlock } from '@portabletext/types'; 
 
 interface EditorialGridProps {
-  contentPart1: any[];
-  contentPart2: any[];
-  contentPart3: any[];
+  contentPart1: PortableTextBlock[];
+  contentPart2: PortableTextBlock[];
+  contentPart3: PortableTextBlock[];
   image1?: SanityImageSource;
   image2?: SanityImageSource;
   image3?: SanityImageSource;

@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, EffectCoverflow } from 'swiper/modules';
 import { urlFor } from '@/lib/image';
-import type { SanityImageSource } from '@sanity/image-url/lib/types/types';
+
 import Link from 'next/link';
 import { Project } from '@/lib/types';
 

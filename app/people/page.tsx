@@ -7,17 +7,9 @@ import { FadeIn } from '../components/FadeIn';
 import { urlFor } from '@/lib/image';
 import Image from 'next/image';
 import type { SanityImageSource } from '@sanity/image-url/lib/types/types';
+import { Person } from '@/lib/types';
 
-interface Person {
-  _id: string;
-  name: string;
-  title: string;
-  discipline: string;
-  location: string;
-  email: string;
-  phone: string;
-  image: SanityImageSource;
-}
+
 
 const PersonCard = ({ person }: { person: Person }) => (
   <div className="text-left">
