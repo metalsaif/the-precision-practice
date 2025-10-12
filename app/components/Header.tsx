@@ -11,9 +11,9 @@ const Header = () => {
   const menuVariants: Variants = { /* ... your existing variants ... */ };
   const linkVariants: Variants = { /* ... your existing variants ... */ };
   const mainNavLinks = [
-    { title: 'People', href: '#people' },
+    { title: 'People', href: '/people' },
     { title: 'Process', href: '#process' },
-    { title: 'Projects', href: '#projects' },
+    { title: 'Projects', href: '/projects' },
   ];
 
   return (

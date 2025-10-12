@@ -4,16 +4,12 @@ import React, { useState, useEffect } from 'react';
 import CoverflowCarousel from './CoverflowCarousel';
 import ProjectInfo from './ProjectInfo';
 import type { SanityImageSource } from '@sanity/image-url/lib/types/types';
+import { Project } from '@/lib/types';
 
-interface Project {
-  _id: string;
-  title: string;
-  description: string;
-  coverImage: SanityImageSource;
-}
+
 
 const Hero = () => {
-  const [projects, setProjects] = useState<Project[]>([]);
+   const [projects, setProjects] = useState<Project[]>([]); 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
 

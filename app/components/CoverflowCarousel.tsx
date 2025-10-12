@@ -7,14 +7,14 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, EffectCoverflow } from 'swiper/modules';
 import { urlFor } from '@/lib/image';
 import type { SanityImageSource } from '@sanity/image-url/lib/types/types';
+import Link from 'next/link';
+import { Project } from '@/lib/types';
 
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
 
-interface Project { _id: string; title: string; coverImage: SanityImageSource; }
-
 interface CoverflowCarouselProps {
-  projects: Project[];
+  projects: Project[]; // 2. USE THE SHARED TYPE
   onSlideChange: (index: number) => void;
 }
 
@@ -41,6 +41,7 @@ const CoverflowCarousel = ({ projects, onSlideChange }: CoverflowCarouselProps) 
     >
       {projects.map((project) => (
         <SwiperSlide key={project._id} className="!w-[50vw] md:!w-[25vw]">
+          <Link href={`/projects/${project.slug}`} className="block w-full h-full">
           <div className="relative w-full h-full rounded-md">
             <Image
               src={urlFor(project.coverImage).url()}
@@ -50,6 +51,7 @@ const CoverflowCarousel = ({ projects, onSlideChange }: CoverflowCarouselProps) 
               sizes="(max-width: 768px) 50vw, 25vw"
             />
           </div>
+          </Link>
         </SwiperSlide>
       ))}
     </Swiper>

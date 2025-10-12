@@ -12,7 +12,7 @@ const client = createClient({
 
 export async function GET() {
   try {
-    const query = '*[_type == "project"]{_id, title, description, coverImage}';
+    const query = '*[_type == "project"]{_id, title, description, coverImage, "slug": slug.current}';
     const projects = await client.fetch(query);
     return NextResponse.json({ projects });
   } catch (error) { // Change this...
